@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Mi tesoro de moneditas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="theme-color" content="#aee3ee">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fuente.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css?v=2">
+</head>
+<body>
+<svg class="fondo" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <rect width="1200" height="900" fill="#aee3ee"/>
+  <circle cx="1010" cy="150" r="74" fill="#ffe48a"/>
+  <g fill="#fff" opacity=".85"><path d="M120 190a38 38 0 0 1 70-22 46 46 0 0 1 84 18 32 32 0 0 1 4 62H130a30 30 0 0 1-10-58z"/><path d="M720 120a26 26 0 0 1 48-15 32 32 0 0 1 58 13 22 22 0 0 1 3 42H727a21 21 0 0 1-7-40z"/></g>
+  <rect y="500" width="1200" height="260" fill="#2ba3bd"/>
+  <path d="M0 540q50-22 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0v60H0z" fill="#1f8fa9"/>
+  <path d="M0 690Q300 610 620 670T1200 640V900H0z" fill="#ffdc8f"/><path d="M0 760Q380 690 760 750T1200 730V900H0z" fill="#ffd070"/>
+</svg>
+
+<main id="inicio" class="vista">
+  <header>
+    <h1>Mi tesoro de moneditas</h1>
+    <nav>
+      <button id="ver-premios" class="pastilla"><span class="d-regalo"></span>Premios</button>
+      <button id="sonido" class="redondo" aria-pressed="true"></button>
+      <button id="ir-adulto" class="redondo" aria-label="Modo adulto"></button>
+    </nav>
+  </header>
+  <div class="tablero">
+    <div id="cofre"></div>
+    <div id="acciones" class="acciones"></div>
+  </div>
+</main>
+
+<main id="premios" class="vista" hidden>
+  <header>
+    <button class="pastilla volver" data-ir="inicio"><span class="d-volver"></span>Volver</button>
+    <h1>Premios</h1>
+    <p id="saldo-premios" class="saldo"></p>
+  </header>
+  <div class="desliza"><p id="aviso-premios"></p><div id="lista-premios"></div></div>
+</main>
+
+<main id="adulto" class="vista" hidden>
+  <header>
+    <h1>Modo adulto</h1>
+    <p id="saldo-adulto" class="saldo"></p>
+    <button class="pastilla" data-ir="inicio">Salir</button>
+  </header>
+  <div class="panel">
+    <div class="pestanas" role="tablist">
+      <button role="tab" id="p-monedas" aria-controls="panel" data-pestana="monedas">Monedas</button>
+      <button role="tab" id="p-actividades" aria-controls="panel" data-pestana="actividades">Actividades</button>
+      <button role="tab" id="p-premios" aria-controls="panel" data-pestana="premios">Premios</button>
+      <button role="tab" id="p-ajustes" aria-controls="panel" data-pestana="ajustes">Ajustes</button>
+    </div>
+    <section id="panel" role="tabpanel" tabindex="-1"></section>
+  </div>
+</main>
+
+<dialog id="dialogo"></dialog>
+<p id="mensaje" role="status" aria-live="polite"></p>
+<noscript>Este juego necesita JavaScript activado en el navegador.</noscript>
+<script src="dibujos.js?v=2"></script>
+<script src="app.js?v=2"></script>
+</body>
+</html>
